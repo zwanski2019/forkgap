@@ -1,0 +1,7 @@
+{
+  "name": "forkgap",
+  "owner": { "name": "Mohamed Zwanski", "url": "https://github.com/zwanski2019" },
+  "plugins": [
+    { "name": "forkgap", "source": "./", "description": "One-day hunting in forks, release branches and vendored copies." }
+  ]
+}

@@ -1,1 +1,79 @@
 # forkgap
+
+**Find every place a security fix never arrived.** Give it a CVE, a GHSA or a fix commit. forkgap checks the project's release branches, the newest tag of each release line, its forks and vendored copies of the fixed files, then tells you which still run the vulnerable code.
+
+A fix landing on `main` doesn't kill the bug. Forks keep shipping old code. Release lines miss the backport. Products vendor a copy of the library and never update it. Research on GitHub forks found **135 high-severity one-day vulnerabilities in popular forks of already-patched projects** ([Did You Forkget It?, arXiv 2511.05097](https://arxiv.org/abs/2511.05097)), but released no tool. This is that tool, open source and usable from the terminal, CI or any MCP-capable agent.
+
+```
+$ forkgap scan salesforce/tough-cookie@12d47479 --ref v4.1.2 --ref v2.5.0   # CVE-2023-26136
+upstream https://github.com/salesforce/tough-cookie  fix 12d474791bb8  (2023-06-05)
+signature: 1 file(s): lib/memstore.js
+
+[GAP] tag      v2.5.0          vulnerable content
+[GAP] tag      v4.0.0          vulnerable content
+[GAP] tag      v4.1.2          vulnerable content
+[ok ] branch   master          patched    active after fix, ancestry
+[ok ] tag      v4.1.4          patched    active after fix, ancestry
+[ok ] tag      v6.1.1          patched    active after fix, ancestry
+...
+```
+
+(That run is a correctness demo on a known fix: the old tags predate it.) The full report is in [`examples/`](examples/tough-cookie-CVE-2023-26136.md).
+
+## How it decides
+
+1. **Find the fix.** It reads OSV (GIT ranges + FIX references) or the GitHub advisory for the id, or takes `owner/repo@sha` or a commit URL from you. Any git host works.
+2. **Fingerprint the fix.** For each changed source file it keeps the lines the fix *removed* (vulnerable code), the lines it *added* (the fix) and the unchanged *context* around them. Tests, docs and changelogs are ignored.
+3. **Check each place**, in two tiers:
+   - **ancestry**: the fix commit is in the ref's history, so it's patched (definitive)
+   - **content**: otherwise it compares file contents against the fingerprint. This catches hand-made backports and cherry-picks with new SHAs. It also catches fixes that are missing even though the code was moved, and pure-addition fixes such as a bounds check that is absent while the surrounding code is present.
+4. **Rank the gaps.** Vulnerable beats partial, then stars, and refs that **kept getting commits after the fix but never pulled it** count double. Those are maintained code with a known bug.
+
+Verdicts: `patched`, `vulnerable`, `partial`, `unknown` (code refactored; read it yourself) and `missing` (file not there).
+
+## Install
+
+```bash
+pipx install "git+https://github.com/zwanski2019/forkgap"
+pipx inject forkgap mcp     # optional, for `forkgap mcp`
+```
+
+It needs only Python 3.11+ and git. Fork listing and vendored-copy search use the GitHub API through your `gh` login, or `GITHUB_TOKEN`.
+
+## Use
+
+```bash
+forkgap scan CVE-2023-26136                       # release branches + newest tag of each release line
+forkgap scan GHSA-xxxx-xxxx-xxxx --forks 100      # + the top 100 forks (by stars, then recent pushes)
+forkgap scan owner/repo@<sha> --fork https://gitlab.com/x/fork --fork https://git.example.org/y/fork
+forkgap scan <id> --vendored                      # GitHub code search for copies of the fixed files
+forkgap scan <id> --ref 2.4-stable --ref v1.9.3   # any extra upstream branch/tag
+forkgap scan <id> --json | --md report.md
+forkgap local <id> ./some-product-source          # vendored copies inside a local tree
+forkgap signature <id>                            # show the fingerprint
+```
+
+`scan` exits 1 when it finds a gap, so it works as a CI gate. Run it nightly on the projects you fork or vendor.
+
+### MCP
+
+`forkgap mcp` exposes `fix_reach`, `fix_signature` and `scan_directory` to Claude, Cursor, Codex and any other MCP client. The repo is also a Claude Code plugin with a one-day hunting skill:
+
+```
+/plugin marketplace add zwanski2019/forkgap
+/plugin install forkgap@forkgap
+```
+
+## Use it responsibly
+
+A `vulnerable` fork is a lead. Reproduce it with the upstream PoC or the regression test from the fix commit before you call it a finding. Report it privately to the fork owner: their SECURITY.md, GitHub private vulnerability reporting, or their bug bounty program. Never open a public issue with exploit details.
+
+## Limits
+
+- Matching is line-based on normalised lines. Heavy refactors come back `unknown` on purpose rather than as a guess.
+- Fixes spread over several commits work (`owner/repo@sha1,sha2`), but a fix that is only a config or dependency bump has no code to fingerprint.
+- Vendored-copy search depends on GitHub code search, which indexes default branches only.
+
+## License
+
+MIT © Mohamed Zwanski ([@zwanski2019](https://github.com/zwanski2019))
