@@ -53,7 +53,7 @@ forkgap local <id> ./some-product-source          # vendored copies inside a loc
 forkgap signature <id>                            # show the fingerprint
 ```
 
-`scan` exits 1 when it finds a gap, so it works as a CI gate. Run it nightly on the projects you fork or vendor.
+`scan` exits 1 when it finds a gap, so it can be one part of a CI gate. **Inspect per-ref verdicts as well as the process exit code:** an `unknown`-only result can exit 0 and does not prove the fix reached every checked copy. Treat `unknown` as unresolved and require manual triage. Run it nightly on the projects you fork or vendor.
 
 ### MCP
 
