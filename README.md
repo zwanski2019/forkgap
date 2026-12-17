@@ -77,3 +77,18 @@ A `vulnerable` fork is a lead. Reproduce it with the upstream PoC or the regress
 ## License
 
 MIT © Mohamed Zwanski ([@zwanski2019](https://github.com/zwanski2019))
+
+## Interpreting results safely
+
+A `vulnerable` or `partial` result is a prioritization signal, not proof that a deployed product is exploitable. Confirm the exact version and build provenance, inspect the relevant code in context, and use the upstream regression test or a harmless local reproduction. `unknown` means the fingerprint could not establish the state; it must not be silently treated as patched or vulnerable.
+
+Use the tool on repositories and software inventories you are authorized to assess. For third-party forks or vendored copies, report suspected exposure privately to the maintainer or product security contact. Do not publish exploit details before coordinated disclosure.
+
+## Contributing
+
+Useful contributions include fixture repositories for known backports, tests for refactoring and partial-match cases, provider/API resilience, and documentation corrections. Include the advisory identifier, upstream fix reference, sanitized test fixture, expected verdict, and actual output. Never commit private source code or tokens.
+## Project discovery
+
+**Suggested GitHub topics:** supply-chain-security, cve, ghsa, vulnerability-management, security-research, python, mcp
+
+For issues, include a minimal reproduction, expected versus actual behavior, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
