@@ -14,6 +14,10 @@ try:  # MCP Python SDK v2
 except ImportError:  # pragma: no cover - SDK v1
     from mcp.server.fastmcp import FastMCP as _Server  # type: ignore[no-redef]
 
+from . import __version__
+
+_VERSION = {"version": __version__} if _Server.__name__ == "MCPServer" else {}
+
 server = _Server(
     "forkgap",
     instructions=(
@@ -21,6 +25,7 @@ server = _Server(
         "A 'vulnerable' fork or copy is a lead, not a confirmed bug: reproduce it before reporting, and report "
         "to the fork's owner (or its bug bounty program), never by opening public issues with exploit details."
     ),
+    **_VERSION,
 )
 
 

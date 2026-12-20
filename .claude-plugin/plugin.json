@@ -1,9 +1,18 @@
 {
   "name": "forkgap",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Find the forks, release branches and vendored copies a security fix never reached (one-day hunting skill).",
-  "author": { "name": "Mohamed Zwanski", "url": "https://github.com/zwanski2019" },
+  "author": {
+    "name": "Mohamed Zwanski",
+    "url": "https://github.com/zwanski2019"
+  },
   "homepage": "https://github.com/zwanski2019/forkgap",
   "license": "MIT",
-  "keywords": ["security", "cve", "one-day", "forks", "backport"]
+  "keywords": [
+    "security",
+    "cve",
+    "one-day",
+    "forks",
+    "backport"
+  ]
 }
