@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- CONTRIBUTING.md, issue forms, pull request template and a social preview image.
+
 ### Fixed
 
 - `forkgap local` / `scan_directory` now look inside `node_modules`, so vendored npm packages are found. Before, they were skipped and the scan reported no copies.

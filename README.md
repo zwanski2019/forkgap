@@ -6,6 +6,7 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#install-in-30-seconds)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757.svg)](#install-in-30-seconds)
 [![Release](https://img.shields.io/github/v/release/zwanski2019/forkgap?include_prereleases)](https://github.com/zwanski2019/forkgap/releases)
+[![GitHub stars](https://img.shields.io/github/stars/zwanski2019/forkgap?style=social)](https://github.com/zwanski2019/forkgap/stargazers)
 
 **Find every place a security fix never arrived.** Give it a CVE, a GHSA or a fix commit. forkgap checks the project's release branches, the newest tag of each release line, its forks and vendored copies of the fixed files, then tells you which still run the vulnerable code.
 
@@ -183,6 +184,15 @@ Useful contributions include fixture repositories for known backports, tests for
 **Suggested GitHub topics:** supply-chain-security, cve, ghsa, vulnerability-management, security-research, python, mcp
 
 For issues, include a minimal reproduction, expected versus actual behavior, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
+
+## More tools by @zwanski2019
+
+- [huntleash](https://github.com/zwanski2019/huntleash): scope firewall for AI hacking agents: live bug bounty scope enforced at the hook, the proxy and MCP
+- [patchsiblings](https://github.com/zwanski2019/patchsiblings): learn bug patterns from a repo's own security fixes and find the unfixed siblings at HEAD
+- [racepwn](https://github.com/zwanski2019/racepwn): HTTP/2 single-packet race condition harness (last-byte sync)
+- [ssrfmap](https://github.com/zwanski2019/ssrfmap): blind SSRF detection with Interactsh out-of-band callback correlation
+- [subtak](https://github.com/zwanski2019/subtak): subdomain takeover verification scanner
+- [routez](https://github.com/zwanski2019/routez): API route fuzzer with a recon playbook engine and web GUI
 
 ## License
 
