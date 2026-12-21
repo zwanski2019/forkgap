@@ -212,7 +212,8 @@ def scan_local(sigs: list[FileSignature], root: str | os.PathLike, max_files: in
     results: list[Result] = []
     n = 0
     for dirpath, dirnames, filenames in os.walk(root):
-        dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", ".venv", "__pycache__")]
+        # node_modules is walked on purpose: vendored npm packages are exactly the copies we are looking for.
+        dirnames[:] = [d for d in dirnames if d not in (".git", ".venv", "__pycache__")]
         for fn in filenames:
             n += 1
             if n > max_files:

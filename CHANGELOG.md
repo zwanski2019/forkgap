@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- `forkgap local` / `scan_directory` now look inside `node_modules`, so vendored npm packages are found. Before, they were skipped and the scan reported no copies.
+
 ## 0.2.0 (2026-12-20)
 
 ### Added

@@ -40,6 +40,18 @@ def test_scan_local_vendored(world, tmp_path):
     assert [(r.name, r.verdict) for r in res] == [("third_party/libparse/parse.c", "vulnerable")]
 
 
+def test_scan_local_finds_copies_in_node_modules(world, tmp_path):
+    from forkgap.gitops import Repo
+    from forkgap.scan import build_signatures
+
+    pkg = tmp_path / "app" / "node_modules" / "libparse"
+    pkg.mkdir(parents=True)
+    (pkg / "parse.c").write_text(VULN)
+    sigs = build_signatures(Repo.open(str(world["up"])), [world["fix"]])
+    res = scan_local(sigs, tmp_path / "app")
+    assert [(r.name, r.verdict) for r in res] == [("node_modules/libparse/parse.c", "vulnerable")]
+
+
 def test_cli_json_and_exit_code(world, capsys, tmp_path):
     spec = f"{world['up']}@{world['fix']}"
     md = tmp_path / "r.md"
